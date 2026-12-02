@@ -265,8 +265,8 @@ git-ignored. The unittest workflow never sends Teams notifications under `act`.
 
 ## Continuous Integration
 
-All three workflows call reusable workflows from
-[`steadforce/steadops-workflows`](https://github.com/steadforce/steadops-workflows), pinned to `v4.2.0`.
+The workflows call reusable workflows from
+[`steadforce/steadops-workflows`](https://github.com/steadforce/steadops-workflows).
 
 - `helm-unittest.yaml` runs on every push. It installs the dependencies pinned in `Chart.lock`, runs the Helm
   unittest suite including subchart tests, publishes a JUnit test report, and runs `helm lint`.
@@ -274,7 +274,11 @@ All three workflows call reusable workflows from
   ensures the `environments/<env>` branch and an `env: <env>` label exist, renders the manifests with
   `helm template`, and opens one pull request per environment against the `environments/<env>` branch watched by
   ArgoCD. It also adds the ArgoCD `ServerSideApply=true` sync option and sync wave `-1` to CRDs. The workflow grants
-  `contents`, `pull-requests`, and `issues` write permissions, the last one for creating the labels.
+  `contents`, `pull-requests`, and `issues` write permissions, the last one for creating the labels. Its Helm version
+  must match the version used by `label-renovate-hydration.yaml` so verification reproduces the same manifests.
+- `label-renovate-hydration.yaml` verifies hydration output and labels eligible Renovate patch updates after a
+  successful hydration run, daily schedule, or manual dispatch. The environment branches contain only manifests and
+  do not have the caller workflow; the daily run revalidates open pull requests after their heads or bases change.
 - `trufflehog.yaml` scans the commits of pushes and pull requests to `main`, and runs on demand, for leaked
   secrets.
 

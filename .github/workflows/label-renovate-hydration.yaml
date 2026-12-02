@@ -4,11 +4,8 @@ on:
     workflows: [Helm hydration]
     types: [completed]
     branches: [main]
-  push:
-    branches: ['environments/**']
-  pull_request:
-    branches: ['environments/**']
-    types: [synchronize, reopened, edited]
+  schedule:
+  - cron: '0 3 * * *'
   workflow_dispatch:
 permissions:
   actions: read
