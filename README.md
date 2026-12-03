@@ -274,8 +274,9 @@ The workflows call reusable workflows from
   ensures the `environments/<env>` branch and an `env: <env>` label exist, renders the manifests with
   `helm template`, and opens one pull request per environment against the `environments/<env>` branch watched by
   ArgoCD. It also adds the ArgoCD `ServerSideApply=true` sync option and sync wave `-1` to CRDs. The workflow grants
-  `contents`, `pull-requests`, and `issues` write permissions, the last one for creating the labels. Its Helm version
-  must match the version used by `label-renovate-hydration.yaml` so verification reproduces the same manifests.
+  `contents`, `pull-requests`, and `issues` write permissions, the last one for creating the labels. Both hydration
+  and verification use their shared workflows' `latest` Helm default; a Helm release between the two runs can
+  cause rendering differences.
 - `label-renovate-hydration.yaml` verifies hydration output and labels eligible Renovate patch updates after a
   successful hydration run, daily schedule, or manual dispatch. The environment branches contain only manifests and
   do not have the caller workflow; the daily run revalidates open pull requests after their heads or bases change.
