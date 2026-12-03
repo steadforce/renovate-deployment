@@ -25,3 +25,4 @@ jobs:
       charts-root: .
       layout: single-chart
       eligible-update-labels: '["update:patch"]'
+      manual-update-labels: '["update:minor"]'

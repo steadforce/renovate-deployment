@@ -278,8 +278,9 @@ The workflows call reusable workflows from
   and verification use their shared workflows' `latest` Helm default; a Helm release between the two runs can
   cause rendering differences.
 - `label-renovate-hydration.yaml` verifies hydration output and labels eligible Renovate patch updates after a
-  successful hydration run, daily schedule, or manual dispatch. The environment branches contain only manifests and
-  do not have the caller workflow; the daily run revalidates open pull requests after their heads or bases change.
+  successful hydration run, daily schedule, or manual dispatch. Updates carrying `update:minor` or `update:major`
+  remain manual even if they also carry `update:patch`. The environment branches contain only manifests and do not
+  have the caller workflow; the daily run revalidates open pull requests after their heads or bases change.
 - `trufflehog.yaml` scans the commits of pushes and pull requests to `main`, and runs on demand, for leaked
   secrets.
 
