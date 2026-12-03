@@ -1,0 +1,28 @@
+name: Label Renovate hydration
+on:
+  workflow_run:
+    workflows: [Helm hydration]
+    types: [completed]
+    branches: [main]
+  schedule:
+  - cron: '0 3 * * *'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+  issues: write
+jobs:
+  label:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    uses: steadforce/steadops-workflows/.github/workflows/label-renovate-hydration.yaml@5398df02e53bbb57e61eea5a6c1fca55b319576e # v4.5.4
+    with:
+      sha: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || '' }}
+      yq-version: v4.49.2
+      charts-root: .
+      layout: single-chart
+      eligible-update-labels: '["update:patch"]'
+      manual-update-labels: '["update:minor"]'
