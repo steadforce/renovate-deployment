@@ -1,9 +1,9 @@
 dependencies:
 - name: renovate
   repository: https://docs.renovatebot.com/helm-charts/
-  version: 46.444.1
+  version: 46.456.1
 - name: valkey
   repository: https://valkey.io/valkey-helm/
-  version: 1.0.0
-digest: sha256:7835398136be1966867e345306f91bc4d4f2544fe54e4b5c96306c4fd036a0b4
-generated: "2026-11-18T15:33:00.486698276Z"
+  version: 1.1.0
+digest: sha256:2dcb0e6363f7a75985012fcf69d03a19f276f7e2c25d8215d08fa3826d80149e
+generated: "2026-12-02T00:59:03.342907639Z"
